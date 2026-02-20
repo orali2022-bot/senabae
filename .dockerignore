@@ -1,0 +1,10 @@
+# Docker ignore file
+node_modules
+npm-debug.log
+.next
+.git
+.env.local
+.env.*.local
+.vercel
+dist
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "buildCommand": "npm run build",
+  "installCommand": "npm install --legacy-peer-deps",
+  "env": {
+    "DATABASE_URL": "@senaba_database_url",
+    "NEXTAUTH_SECRET": "@nextauth_secret",
+    "JWT_SECRET": "@jwt_secret",
+    "PAYPAL_MODE": "@paypal_mode",
+    "PAYPAL_CLIENT_ID_LIVE": "@paypal_client_id_live",
+    "PAYPAL_CLIENT_SECRET_LIVE": "@paypal_client_secret_live",
+    "PAYPAL_WEBHOOK_ID_LIVE": "@paypal_webhook_id_live",
+    "NEXT_PUBLIC_SITE_URL": "@site_url"
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  }
+}

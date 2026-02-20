@@ -1,0 +1,82 @@
+{
+  "common": {
+    "appName": "سنابة",
+    "home": "الرئيسية",
+    "login": "دخول",
+    "register": "تسجيل",
+    "logout": "خروج",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "dashboard": "لوحة التحكم",
+    "cancel": "إلغاء",
+    "submit": "إرسال",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "currency": "دولار أمريكي"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "offers": "العروض",
+    "myProfile": "ملفي الشخصي",
+    "billing": "الفواتير",
+    "admin": "لوحة الإدارة",
+    "language": "اللغة"
+  },
+  "hero": {
+    "title": "ربط المواهب المحلية بالفرص",
+    "subtitle": "سنابة منصة للفرص التجارية الصغيرة والمهام القائمة على المهارات",
+    "cta": "ابدأ الآن"
+  },
+  "offers": {
+    "title": "أحدث العروض",
+    "noOffers": "لا توجد عروض متاحة",
+    "viewDetails": "عرض التفاصيل",
+    "category": "الفئة",
+    "budget": "الميزانية",
+    "deadline": "الموعد النهائي",
+    "skills": "المهارات المطلوبة",
+    "createOffer": "إنشاء عرض",
+    "myOffers": "عروضي"
+  },
+  "auth": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "name": "الاسم الكامل",
+    "phone": "رقم الهاتف",
+    "loginTitle": "دخول إلى سنابة",
+    "registerTitle": "أنشئ حسابك",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "هل لديك حساب بالفعل؟",
+    "rememberMe": "تذكرني"
+  },
+  "profile": {
+    "editProfile": "تعديل الملف الشخصي",
+    "bio": "السيرة الذاتية",
+    "skills": "المهارات",
+    "availability": "التوفر",
+    "joinedDate": "تاريخ الانضمام",
+    "preferences": "التفضيلات"
+  },
+  "billing": {
+    "title": "الفواتير والدفع",
+    "upgradePremium": "الترقية إلى القسط الممتاز",
+    "monthlyPlan": "شهري",
+    "annualPlan": "سنوي",
+    "currentPlan": "الخطة الحالية",
+    "paymentHistory": "سجل الدفع",
+    "invoices": "الفواتير"
+  },
+  "footer": {
+    "about": "عن الموقع",
+    "contact": "اتصل بنا",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الخدمة",
+    "copyright": "جميع الحقوق محفوظة"
+  }
+}

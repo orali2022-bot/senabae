@@ -1,0 +1,82 @@
+{
+  "common": {
+    "appName": "Senaba",
+    "home": "Home",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile",
+    "settings": "Settings",
+    "dashboard": "Dashboard",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "currency": "USD"
+  },
+  "nav": {
+    "home": "Home",
+    "offers": "Offers",
+    "myProfile": "My Profile",
+    "billing": "Billing",
+    "admin": "Admin Panel",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Connect Local Talents with Opportunities",
+    "subtitle": "Senaba is a platform for micro-business opportunities and skill-based tasks",
+    "cta": "Get Started"
+  },
+  "offers": {
+    "title": "Latest Offers",
+    "noOffers": "No offers available",
+    "viewDetails": "View Details",
+    "category": "Category",
+    "budget": "Budget",
+    "deadline": "Deadline",
+    "skills": "Required Skills",
+    "createOffer": "Create Offer",
+    "myOffers": "My Offers"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "phone": "Phone Number",
+    "loginTitle": "Login to Senaba",
+    "registerTitle": "Create Your Account",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "rememberMe": "Remember me"
+  },
+  "profile": {
+    "editProfile": "Edit Profile",
+    "bio": "Bio",
+    "skills": "Skills",
+    "availability": "Availability",
+    "joinedDate": "Joined",
+    "preferences": "Preferences"
+  },
+  "billing": {
+    "title": "Billing & Payments",
+    "upgradePremium": "Upgrade to Premium",
+    "monthlyPlan": "Monthly",
+    "annualPlan": "Annual",
+    "currentPlan": "Current Plan",
+    "paymentHistory": "Payment History",
+    "invoices": "Invoices"
+  },
+  "footer": {
+    "about": "About Us",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "All rights reserved"
+  }
+}

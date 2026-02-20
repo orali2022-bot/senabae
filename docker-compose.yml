@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: senaba-db
+    environment:
+      POSTGRES_USER: senaba_user
+      POSTGRES_PASSWORD: senaba_password
+      POSTGRES_DB: senaba_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U senaba_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Next.js Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: senaba-app
+    environment:
+      DATABASE_URL: "postgresql://senaba_user:senaba_password@db:5432/senaba_db"
+      NEXT_PUBLIC_SITE_NAME: "Senaba"
+      NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
+      NEXTAUTH_URL: "http://localhost:3000"
+      NEXTAUTH_SECRET: "your-secret-key-change-in-production"
+      JWT_SECRET: "your-jwt-secret-change-in-production"
+      PAYPAL_MODE: "sandbox"
+      PAYPAL_CLIENT_ID_SANDBOX: "${PAYPAL_CLIENT_ID_SANDBOX}"
+      PAYPAL_CLIENT_SECRET_SANDBOX: "${PAYPAL_CLIENT_SECRET_SANDBOX}"
+      PAYPAL_WEBHOOK_ID_SANDBOX: "${PAYPAL_WEBHOOK_ID_SANDBOX}"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: >
+      sh -c "npx prisma migrate dev &&
+             npx prisma db seed &&
+             npm run dev"
+
+  # Optional: pgAdmin for database management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: senaba-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@senaba.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

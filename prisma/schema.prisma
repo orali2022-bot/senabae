@@ -1,0 +1,221 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  name          String?
+  password      String
+  role          Role       @default(USER)
+  phone         String?
+  avatar        String?
+  bio           String?
+  skills        String[]
+  availability  String?
+  alertPreferences Alert[]
+  preferences   Json       @default("{\"language\": \"en\"}")
+  
+  // Relations
+  offers        Offer[]
+  orders        Order[]
+  payments      Payment[]
+  notifications NotificationLog[]
+  
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([email])
+  @@index([role])
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("admin")
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  @@index([email])
+}
+
+model Offer {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  category    String
+  budget      Float
+  currency    String    @default("USD")
+  status      String    @default("active") // active, completed, expired, cancelled
+  priority    String    @default("normal") // low, normal, high
+  
+  // Offer details
+  location    String
+  deadline    DateTime
+  skills      String[]
+  estimatedHours Int?
+  attachments String[]
+  
+  // Relations
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Engagement metrics
+  viewCount   Int       @default(0)
+  applicants  Int       @default(0)
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@index([userId])
+  @@index([status])
+  @@index([category])
+  @@index([createdAt])
+}
+
+model Order {
+  id              String    @id @default(cuid())
+  orderNumber     String    @unique
+  status          String    @default("pending") // pending, processing, completed, cancelled, failed
+  
+  // Order details
+  description     String
+  amount          Float
+  currency        String    @default("USD")
+  offerId         String?
+  
+  // PayPal integration
+  paypalOrderId   String?   @unique
+  paypalStatus    String?
+  paymentMethod   String?   @default("paypal")
+  
+  // Relations
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  payment         Payment?
+  
+  // Metadata
+  metadata        Json      @default("{}")
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([paypalOrderId])
+  @@index([createdAt])
+}
+
+model Payment {
+  id              String    @id @default(cuid())
+  transactionId   String    @unique
+  status          String    @default("pending") // pending, completed, failed, refunded
+  
+  // Payment details
+  amount          Float
+  currency        String    @default("USD")
+  paymentMethod   String    @default("paypal")
+  
+  // PayPal specific
+  paypalTransactionId String?
+  paypalStatus    String?
+  paypalReceiptId String?
+  
+  // Relations
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  orderId         String?   @unique
+  order           Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  
+  // Metadata
+  metadata        Json      @default("{}")
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([paypalTransactionId])
+  @@index([createdAt])
+}
+
+model NotificationLog {
+  id              String    @id @default(cuid())
+  type            String    // email, push, sms
+  subject         String?
+  message         String
+  status          String    @default("pending") // pending, sent, failed
+  
+  // Relations
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Metadata
+  metadata        Json      @default("{}")
+  error           String?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([type])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Alert {
+  id              String    @id @default(cuid())
+  type            String    // new_offer, payment_reminder, offer_update
+  enabled         Boolean   @default(true)
+  
+  // Relations
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([userId, type])
+  @@index([userId])
+}
+
+model WebhookLog {
+  id              String    @id @default(cuid())
+  event           String
+  provider        String    // paypal, stripe, etc
+  payload         Json
+  status          String    @default("received") // received, processed, failed
+  
+  metadata        Json      @default("{}")
+  error           String?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([provider])
+  @@index([event])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum Role {
+  USER
+  ADMIN
+  PREMIUM_USER
+}
